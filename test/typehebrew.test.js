@@ -102,4 +102,7 @@ test('pasted Unicode Hebrew is read like Beta Code', function () {
     assert.strictEqual(tr('קָֽטְלוּ', 'lambdin'), 'qāṭᵉlû');
     assert.strictEqual(tr('כָּל־הָאָדָם', 'je'), 'kol-ha\'adam');
     assert.strictEqual(tr('בְּרֵאשִׁית b.frf)'), 'bərēʾšît bārāʾ', 'Hebrew and Beta Code mixed');
+    assert.strictEqual(tr('\uFB35\u05A0\u05DE\u05B5\u05D0\u05B5\u05EA \u05E8\u05A3\uFB35\u05EA'), 'ûmēʾēt rût',
+        'precomposed presentation forms (vav with dagesh)');
+    assert.strictEqual(tr('\uFB2A\u05B8\u05DC\uFB4B\u05DD'), 'šālôm', 'shin with dot, vav with holam');
 });

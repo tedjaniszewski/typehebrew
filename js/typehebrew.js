@@ -271,6 +271,17 @@
     // case (Beta Code is case-insensitive).
     function normalizeInput(text) {
         return String(text)
+            // Precomposed letters from the Hebrew presentation-forms block
+            // (e.g. U+FB35 vav with dagesh), which some Bible software and
+            // websites produce: split them into letter + marks. U+FB29 is
+            // a plus sign, so it is left alone.
+            .replace(/[\uFB1D-\uFB28\uFB2A-\uFB4F]/g, function (ch) {
+                return ch.normalize('NFKD');
+            })
+            // Yiddish double-letter ligatures
+            .replace(/\u05F0/g, '\u05D5\u05D5')
+            .replace(/\u05F1/g, '\u05D5\u05D9')
+            .replace(/\u05F2/g, '\u05D9\u05D9')
             .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
             .replace(/[\u2013\u2014]/g, '-')
             .replace(/\u00A0/g, ' ')
